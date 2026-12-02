@@ -1,0 +1,201 @@
+Task 1: Create your GitHub repository
+
+What I did: Created Repository in GitHub and added a readme.md file as well 
+
+Settings: No settings touched as of yet
+
+Problems and fixes: No Problems encountered as of yet
+
+Result: Successfully Created the repository named : bscs26074_ICT_Project
+
+
+
+
+Task 2: Create a text file for your API keys
+
+What I did: opened a new tab in notepad and saved it as "api_keys.txt"
+
+Settings: No settings touched as of yet
+
+Problems and fixes: No Problems encountered as of yet
+
+Result: Successfully Created the file : api_keys.txt
+
+
+
+
+
+Task 3: Create a Groq account and get an API key
+
+What I did: went to "console.groq.com" signed in and Created a new api key with name "ict-lab13" , copied the key and pasted it in file "api_keys.txt"
+
+Settings: No settings touched as of yet
+
+Problems and fixes: Accidentally clicked the create api key option in front of webpage which gave me a command to run in terminal and created an api key without asking me no name .The fix , I clicked the menu button on top right opened api key section and created there , there the option to give name showed up properly
+
+Result: Successfully Created and stored the Groq api key in "api_keys.txt"
+
+
+
+
+
+Task 4: Create a Pinecone account and get an API key
+
+What I did: went to "app.pinecone.io" and Created a new api key . Save it in file "api_keys.txt" with name at side "PINECONE_API_KEY"
+
+Settings: No settings touched as of yet
+
+Problems and fixes: No Problems encountered.
+
+Result: Successfully Created and stored the Pinecone api key in "api_keys.txt"
+
+
+
+
+
+Task 4: Create a Pinecone account and get an API key
+
+What I did: went to "app.pinecone.io" and Created a new api key . Save it in file "api_keys.txt" with name at side "PINECONE_API_KEY"
+
+Settings: No settings touched as of yet
+
+Problems and fixes: No Problems encountered.
+
+Result: Successfully Created and stored the Pinecone api key in "api_keys.txt"
+
+
+
+
+
+Task 5: Create a Cloudflare account and get your Account ID and API token
+
+What I did: went to Cloudflare signed in with google . went to Workers AI section under Ai and created a Workers Ai api. Also Copied the Account ID too . Pasted both of these values in "api_keys.txt". After that I went to the model's section and selected model "@cf/baai/bge-large-en-v1.5" 
+
+
+Settings: No settings touched as of yet
+
+Problems and fixes: No Problems encountered.
+
+Result: Successfully Created the Api key , copied the Account ID and stored them in "api_keys.txt"
+
+
+
+
+
+Task 6: Open the notebook and set up the connections
+
+What I did: Uploaded PDF_Chatbot.ipynb to Google Colab, saved a copy in Drive after changing name to "Copy of bscs26074_ICT_Lab13.ipynb" , and added my Cloudflare, Pinecone, and Groq credentials into sections 2, 3, and 4. 
+
+Settings: File name = bscs26074_ICT_Lab13.ipynb, model = @cf/baai/bge-large-en-v1.5
+
+Problems and fixes: No Problems encountered.
+
+Result: All API connections configured in the notebook
+
+
+
+
+
+Task 6: Open the notebook and set up the connections
+
+What I did: Uploaded PDF_Chatbot.ipynb to Google Colab, saved a copy in Drive after changing name to "Copy of bscs26074_ICT_Lab13.ipynb" , and added my Cloudflare, Pinecone, and Groq credentials into sections 2, 3, and 4. 
+
+Settings: File name = bscs26074_ICT_Lab13.ipynb, model = @cf/baai/bge-large-en-v1.5
+
+Problems and fixes: No Problems encountered.
+
+Result: All API connections configured in the notebook
+
+
+
+Task 7: Pass the PDF and create the embeddings
+
+What I did: Ran the setup and upload cells, uploaded "grokking-deep-learning.pdf", ran the chunking and embedding cell with chunk size 500 and overlap 50, then created and uploaded the chunks to the first Pinecone index.
+
+Settings: chunk_size = 500, chunk_overlap = 50, dimension = 1024, metric = cosine, index = bscs26074-chunk500
+
+Problems and fixes: No Problems encountered.
+
+Result: Created the first index "bscs26074-chunk500" and uploaded the PDF chunks to Pinecone.
+
+
+
+
+Task 8: Write your own system prompt
+
+What I did: Replaced the placeholder text in section 4 with my own system prompt telling the AI how to use the PDF context, what to say if the answer is not there, and how to format and length-limit replies, then ran section 4.
+
+Settings: model = openai/gpt-oss-20b, top_k = 4, target response length = around 2 to 4 sentences
+
+Problems and fixes: No Problems encountered.
+
+Result: Saved the custom system prompt and updated the section 4 cell.
+
+
+
+
+
+Task 9: Create three indexes with different chunk settings
+
+What I did: Changed chunk size and overlap for the small and large setups in section 2, created new indexes in section 3, uploaded the chunks to Pinecone, and checked all three indexes in the Pinecone dashboard.
+
+Settings: Setup A: chunk_size = 200, chunk_overlap = 20, index = bscs26074-chunk200 | Setup B: chunk_size = 500, chunk_overlap = 50, index = bscs26074-chunk500 | Setup C: chunk_size = 1000, chunk_overlap = 100, index = bscs26074-chunk1000
+
+Problems and fixes: Ran into a 429 error from Cloudflare after using up the daily free limit of 10,000 neurons while embedding chunks. Made a second free Cloudflare account, got a new Account ID and API token, and updated the credentials in a separate cell without re-embedding the already-stored chunks.
+
+Result: All three indexes (bscs26074-chunk200, bscs26074-chunk500, and bscs26074-chunk1000) are stored and visible in Pinecone.
+
+
+
+
+Task 10: Test all three indexes with the same question
+
+What I did: Pointed the index variable to each of the three indexes one by one, launched Gradio in section 5 in a fresh chat each time, asked the same overfitting question across all three setups, closed the window between runs, and put the answers and comparison in the report.
+
+Settings: Question = "What causes neural networks to overfit, and what techniques does the book introduce to prevent memorization and improve generalization?", indexes tested = bscs26074-chunk200, bscs26074-chunk500, bscs26074-chunk1000
+
+Problems and fixes: At first Gradio showed a plain "Error" with no details, and when I tried switching to the 200 index I got a 404 error because I left "rollno" in the name. Turned on debug=True to see the full error message, and checked the exact index names with pc.list_indexes().names() before running the test.
+
+Result: Collected answers for all three setups and finished the comparison report.
+
+
+
+
+Task 11: Clean your notebook before sharing
+
+What I did: Removed real API keys, tokens, and Account IDs from the notebook, replaced them with placeholder text, checked cell outputs so no keys were showing, and downloaded the notebook as a .ipynb file.
+
+Settings: File name = Copy_of_bscs26074_ICT_Lab13.ipynb, placeholders = YOUR_CLOUDFLARE_ACCOUNT_ID, YOUR_CLOUDFLARE_API_TOKEN, YOUR_PINECONE_API_KEY, YOUR_GROQ_API_KEY
+
+Problems and fixes: No Problems encountered.
+
+Result: Saved a clean copy of "Copy_of_bscs26074_ICT_Lab13.ipynb" with no keys exposed.
+
+
+
+
+
+Task 12: Keep a log file
+
+What I did: Recorded every task in order with what I did, settings used, problems and fixes, and results, including my system prompt and test notes.
+
+Settings: File name = bscs26074_ICT_log.txt
+
+Problems and fixes: Had a couple of repeated entries while drafting earlier tasks, so I cleaned them up so each task appears once in order.
+
+Result: Completed the log file "bscs26074_ICT_log.txt" without any API keys.
+
+
+
+
+
+
+Task 13: Push your work to GitHub
+
+What I did: Exported the report as a PDF and uploaded the cleaned notebook, the PDF report, and the log file to my GitHub repository, then checked the repo and opened the notebook on GitHub to make sure no keys were visible.
+
+Settings: Repository = bscs26074_ICT_Project, uploaded files = Copy_of_bscs26074_ICT_Lab13.ipynb, bscs26074_ICT_Lab13_Report..docx, bscs26074_ICT_log.txt
+
+Problems and fixes: Made sure "api_keys.txt" was not uploaded to GitHub.
+
+Result: All three required files are live in "bscs26074_ICT_Project" and ready to submit on Google Classroom.
